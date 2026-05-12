@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Analytics | تحليل الشبكات الاجتماعية</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style-new.css">
+  <!-- Google OAuth 2.0 SDK -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <i class="fas fa-chart-pie"></i>
+        <span>Analytics</span>
+      </div>
+      <button class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="#" class="nav-link active"><i class="fas fa-home"></i><span>Dashboard</span></a></li>
+        <li><a href="#" class="nav-link"><i class="fas fa-plus-circle"></i><span>Add Channel</span></a></li>
+        <li><a href="#" class="nav-link"><i class="fas fa-chart-line"></i><span>Analytics</span></a></li>
+        <li><a href="#" class="nav-link"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info" id="userInfoPanel" style="display: none;">
+        <div class="user-avatar" id="userAvatar" style="width: 40px; height: 40px; border-radius: 50%; background: #e0e0e0;">G</div>
+        <div class="user-details">
+          <p class="user-name" id="userName">Not Signed In</p>
+          <p class="user-email" id="userEmail">Sign in with Google</p>
+        </div>
+      </div>
+      <div id="userNotSignedIn" style="text-align: center; padding: 10px;">
+        <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Sign in to continue</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <h2>Social Media Analytics</h2>
+        <p>تحليل وإدارة قنوات الشبكات الاجتماعية</p>
+      </div>
+      <div class="top-bar-right">
+        <div id="googleSignInContainer" style="display: flex; align-items: center; gap: 15px;">
+          <!-- Google Sign-In Button will be rendered here -->
+        </div>
+        <button class="btn btn-primary" id="addChannelBtn">
+          <i class="fas fa-plus"></i> Add New Channel
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content">
+      <!-- Platforms Grid -->
+      <section class="platforms-section">
+        <h3 class="section-title">Select Your Platform</h3>
+        <div class="platforms-grid">
+          <div class="platform-card" data-platform="youtube">
+            <div class="platform-icon youtube">
+              <i class="fab fa-youtube"></i>
+            </div>
+            <h4>YouTube</h4>
+            <p>Channel Analytics</p>
+          </div>
+          <div class="platform-card" data-platform="facebook">
+            <div class="platform-icon facebook">
+              <i class="fab fa-facebook"></i>
+            </div>
+            <h4>Facebook</h4>
+            <p>Page Insights</p>
+          </div>
+          <div class="platform-card" data-platform="instagram">
+            <div class="platform-icon instagram">
+              <i class="fab fa-instagram"></i>
+            </div>
+            <h4>Instagram</h4>
+            <p>Account Stats</p>
+          </div>
+          <div class="platform-card" data-platform="twitter">
+            <div class="platform-icon twitter">
+              <i class="fab fa-twitter"></i>
+            </div>
+            <h4>Twitter</h4>
+            <p>Tweet Analytics</p>
+          </div>
+          <div class="platform-card" data-platform="tiktok">
+            <div class="platform-icon tiktok">
+              <i class="fab fa-tiktok"></i>
+            </div>
+            <h4>TikTok</h4>
+            <p>Creator Analytics</p>
+          </div>
+          <div class="platform-card" data-platform="linkedin">
+            <div class="platform-icon linkedin">
+              <i class="fab fa-linkedin"></i>
+            </div>
+            <h4>LinkedIn</h4>
+            <p>Company Pages</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Channels Grid -->
+      <section class="channels-section">
+        <h3 class="section-title">Your Channels</h3>
+        <div class="channels-grid" id="channelsGrid">
+          <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h4>No Channels Yet</h4>
+            <p>Add your first channel to get started</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Channel Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Add New Channel</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Step-by-step guide -->
+        <div style="background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px; margin-bottom: 20px; border-radius: 4px; display: none;" id="youtubeGuide">
+          <p style="margin: 0; font-size: 13px; color: #1e40af; font-weight: 500;">
+            📖 <strong>How to authorize YouTube:</strong><br/>
+            <span style="display: block; margin-top: 8px;">
+              1. Make sure you're signed in with Google (top right) ✓<br/>
+              2. Select "YouTube" from the platform dropdown<br/>
+              3. Click the "Sign in with Google" button below<br/>
+              4. Complete the authorization<br/>
+              5. Fill in your channel details and click "Connect Channel"
+            </span>
+          </p>
+        </div>
+
+        <form id="channelForm">
+          <div class="form-group">
+            <label>Select Platform *</label>
+            <select id="platformSelect" required>
+              <option value="">Choose a platform...</option>
+              <option value="youtube">YouTube</option>
+              <option value="facebook">Facebook</option>
+              <option value="instagram">Instagram</option>
+              <option value="twitter">Twitter / X</option>
+              <option value="tiktok">TikTok</option>
+              <option value="linkedin">LinkedIn</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Channel Name *</label>
+            <input type="text" id="channelName" placeholder="My Awesome Channel" required>
+          </div>
+
+          <div class="form-group">
+            <label>Channel ID / Username *</label>
+            <input type="text" id="channelId" placeholder="@yourhandle or UCxxxxx" required>
+          </div>
+
+          <!-- For YouTube: Use OAuth -->
+          <div class="form-group" id="youtubeOAuthGroup" style="display: none;">
+            <label>YouTube Authorization</label>
+            <p style="font-size: 13px; color: #666; margin-bottom: 10px;">
+              ✓ Signed in as: <strong id="youtubeSignedUser" style="color: #10b981;">Not signed in</strong>
+            </p>
+            <button type="button" class="btn btn-primary" id="youtubeOAuthBtn" style="width: 100%; margin-bottom: 10px;">
+              <i class="fab fa-google"></i> Authorize YouTube Account
+            </button>
+            <input type="hidden" id="youtubeAccessToken" value="">
+            <small id="youtubeTokenStatus" style="display: block; margin-top: 8px; color: #666;"></small>
+          </div>
+
+          <!-- For Other Platforms: Manual API Key -->
+          <div class="form-group" id="apiKeyGroup" style="display: none;">
+            <label>API Key / Access Token *</label>
+            <input type="password" id="apiKey" placeholder="Your API key here" required>
+            <small>Your API key is encrypted and stored locally in your browser</small>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
